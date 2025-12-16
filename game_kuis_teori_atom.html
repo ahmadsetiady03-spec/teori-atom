@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game Kuis Teori Atom</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      padding: 20px;
+    }
+    .container {
+      max-width: 800px;
+      margin: auto;
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+    }
+    .question {
+      margin-bottom: 15px;
+    }
+    .options button {
+      display: block;
+      width: 100%;
+      margin: 5px 0;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      cursor: pointer;
+      text-align: left;
+      background: #f9f9f9;
+    }
+    .options button.correct {
+      background: #c8f7c5;
+      border-color: #2ecc71;
+    }
+    .options button.wrong {
+      background: #f7c5c5;
+      border-color: #e74c3c;
+    }
+    #score {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      text-align: center;
+    }
+    #restart {
+      display: none;
+      margin: 20px auto 0;
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background: #3498db;
+      color: #fff;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Game Kuis Teori Atom</h1>
+    <div id="quiz"></div>
+    <div id="score"></div>
+    <button id="restart" onclick="restartQuiz()">Ulangi Kuis</button>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        question: "1. Model atom yang menyatakan atom sebagai bola pejal dikemukakan oleh...",
+        options: ["Dalton", "Thomson", "Rutherford", "Bohr"],
+        answer: 0
+      },
+      {
+        question: "2. Model atom Thomson dikenal dengan sebutan...",
+        options: ["Model tata surya", "Model bola pejal", "Model roti kismis", "Model mekanika kuantum"],
+        answer: 2
+      },
+      {
+        question: "3. Penemu inti atom melalui percobaan hamburan sinar alfa adalah...",
+        options: ["Dalton", "Thomson", "Rutherford", "Bohr"],
+        answer: 2
+      },
+      {
+        question: "4. Model atom Bohr menjelaskan tentang...",
+        options: ["Lintasan elektron tertentu", "Atom tidak dapat dibagi", "Elektron tersebar merata", "Inti bermuatan negatif"],
+        answer: 0
+      },
+      {
+        question: "5. Partikel bermuatan negatif dalam atom adalah...",
+        options: ["Proton", "Neutron", "Elektron", "Positron"],
+        answer: 2
+      },
+      {
+        question: "6. Percobaan sinar katode berhubungan dengan penemuan...",
+        options: ["Proton", "Neutron", "Elektron", "Inti atom"],
+        answer: 2
+      },
+      {
+        question: "7. Model atom mekanika kuantum dikembangkan oleh...",
+        options: ["Bohr", "Schrodinger", "Dalton", "Rutherford"],
+        answer: 1
+      },
+      {
+        question: "8. Atom sebagian besar terdiri dari ruang kosong menurut model...",
+        options: ["Dalton", "Thomson", "Rutherford", "Bohr"],
+        answer: 2
+      },
+      {
+        question: "9. Lintasan elektron pada model Bohr bersifat...",
+        options: ["Bebas", "Tidak tentu", "Stasioner", "Acak"],
+        answer: 2
+      },
+      {
+        question: "10. Model atom modern menggambarkan elektron dalam bentuk...",
+        options: ["Lintasan pasti", "Awan elektron", "Bola pejal", "Cincin"],
+        answer: 1
+      }
+    ];
+
+    let score = 0;
+    let answered = Array(questions.length).fill(false);
+
+    function loadQuiz() {
+      const quizDiv = document.getElementById('quiz');
+      quizDiv.innerHTML = '';
+      score = 0;
+      answered.fill(false);
+      document.getElementById('score').innerHTML = '';
+      document.getElementById('restart').style.display = 'none';
+
+      questions.forEach((q, index) => {
+        const qDiv = document.createElement('div');
+        qDiv.className = 'question';
+        qDiv.innerHTML = `<p>${q.question}</p>`;
+
+        const optionsDiv = document.createElement('div');
+        optionsDiv.className = 'options';
+
+        q.options.forEach((opt, i) => {
+          const btn = document.createElement('button');
+          btn.textContent = opt;
+          btn.onclick = () => checkAnswer(btn, index, i);
+          optionsDiv.appendChild(btn);
+        });
+
+        qDiv.appendChild(optionsDiv);
+        quizDiv.appendChild(qDiv);
+      });
+    }
+
+    function checkAnswer(button, qIndex, optIndex) {
+      if (answered[qIndex]) return;
+      answered[qIndex] = true;
+
+      const buttons = button.parentElement.querySelectorAll('button');
+      buttons.forEach((btn, i) => {
+        if (i === questions[qIndex].answer) {
+          btn.classList.add('correct');
+        }
+      });
+
+      if (optIndex === questions[qIndex].answer) {
+        score++;
+      } else {
+        button.classList.add('wrong');
+      }
+
+      if (answered.every(v => v)) {
+        document.getElementById('score').innerHTML = `Skor kamu: ${score} / ${questions.length}`;
+        document.getElementById('restart').style.display = 'block';
+        alert(`Kuis selesai! Skor kamu: ${score} dari ${questions.length}`);
+      }
+    }
+
+    function restartQuiz() {
+      loadQuiz();
+    }
+
+    loadQuiz();
+  </script>
+</body>
+</html>
